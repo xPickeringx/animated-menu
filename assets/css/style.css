@@ -1,66 +1,208 @@
 /* =======================================================
-   Variables Generales y Estética Moderna
+   Variables Generales y Estética Moderna + Futurista + Gamer
    ======================================================= */
 :root {
     --bg-bottom-color: #050505; 
-    --nav-bg: #ffffff;
-    --accent-color: #2dfc52;
+    --nav-bg: #0c0f1e; /* Fondo de navegación más oscuro y 'tech' */
+    --accent-color: #2dfc52; /* Verde original */
+    
+    /* Nuevos Colores: Resplandores de Neón y Contraste Gamer */
+    --neon-cyan: #00FFFF;
+    --neon-magenta: #FF00FF;
+    --plasma-core: #FFD700;
     
     /* Variables Matemáticas para el menú inferior */
-    --nav-width: 400px;
-    --item-width: 70px;
-    --indicator-size: 70px;
+    --nav-width: 420px; /* Un poco más ancho para el panel */
+    --item-width: 75px;
+    --indicator-size: 80px;
+    
+    /* Variables de Grano de Datos */
+    --data-grain: radial-gradient(#00FF0011 1px, transparent 1px);
 }
 
 body {
     font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
+    position: relative; /* Para superposiciones */
+}
+
+/* Tipografía de encabezado 'tech' */
+.tech-font {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .modern-bg {
-    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 40%, var(--bg-bottom-color) 100%);
+    background: linear-gradient(135deg, #1e1b4b 0%, #0c0f1e 40%, var(--bg-bottom-color) 100%);
     background-attachment: fixed;
+    position: relative;
+}
+
+/* Efecto de fondo con patrón de cuadrícula de circuito sutil */
+.modern-bg::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Superposición global para efecto CRT 'retro' */
+.scanlines {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(0deg, #000000 0px, transparent 1px, transparent 2px);
+    background-size: 100% 3px;
+    pointer-events: none;
+    z-index: 10000;
+    opacity: 0.15;
+}
+
+/* Resplandores de neón */
+.text-neon-green { text-shadow: 0 0 10px var(--accent-color), 0 0 20px var(--accent-color); }
+.text-neon-cyan { text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan); }
+.text-neon-magenta { text-shadow: 0 0 10px var(--neon-magenta), 0 0 20px var(--neon-magenta); }
+
+/* Sombras de texto bit-map para 'retro' */
+.text-bit-shadow {
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.8), -1px -1px 0px rgba(255,255,255,0.1);
 }
 
 .text-accent { color: var(--accent-color) !important; }
 
+/* Botones con pulso de neón */
 .btn-accent {
     background-color: var(--accent-color);
     color: #000;
     transition: all 0.3s ease;
 }
+.btn-neon {
+    box-shadow: 0 0 15px rgba(45, 252, 82, 0.4);
+}
 .btn-accent:hover {
     background-color: #24d145;
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(45, 252, 82, 0.4);
+    box-shadow: 0 0 25px rgba(45, 252, 82, 0.6), 0 0 10px #fff;
+}
+.btn-pulse {
+    animation: pulseGlow 2s infinite;
+}
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 15px rgba(45, 252, 82, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(45, 252, 82, 0.7), 0 0 10px #fff; }
+    100% { box-shadow: 0 0 15px rgba(45, 252, 82, 0.4); }
 }
 
-/* Glassmorphism */
+/* Glassmorphism y Paneles Holográficos */
 .glass-nav {
-    background: rgba(255, 255, 255, 0.03) !important;
+    background: rgba(12, 15, 30, 0.6) !important; /* Más oscuro */
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.1);
 }
 
 .glass-card {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(20, 25, 45, 0.5); /* Más oscuro */
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    max-width: 600px;
+    border: 1px solid rgba(0, 255, 255, 0.15); /* Neón Cyan */
+    max-width: 650px; /* Un poco más ancho */
     width: 100%;
 }
 
-.glass-btn {
-    background: rgba(255, 255, 255, 0.9) !important;
-    backdrop-filter: blur(5px);
+/* Efectos holográficos intensos */
+.panel-holographic {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.1), 0 0 20px rgba(255, 0, 255, 0.05);
 }
+.panel-holographic::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: var(--data-grain);
+    background-size: 3px 3px;
+    opacity: 0.2;
+    pointer-events: none;
+}
+.panel-holographic::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    animation: dataStream 4s linear infinite;
+    pointer-events: none;
+}
+@keyframes dataStream {
+    0% { top: 0; opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* Avatar con efecto de grano/estático */
+.avatar-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-top: 10px; /* Cambiamos el valor negativo a positivo */
+    margin-bottom: 20px;
+    z-index: 10;
+}
+
+.avatar-wrapper img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    /* Opcional: le da un borde del color de tu fondo y un brillo cyan */
+    border: 6px solid #0c0f1e; 
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); 
+    transition: all 0.3s ease;
+}
+
+.glitch-effect {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, #00FF0011 0px, transparent 1px, transparent 3px);
+    pointer-events: none;
+    border-radius: 50%;
+    opacity: 0.3;
+}
+.glass-card .avatar-wrapper img:hover {
+    transform: scale(1.05) rotate(2deg);
+    filter: sepia(100%) hue-rotate(100deg);
+}
+
+/* Cursor terminal parpadeante */
+.cursor-terminal {
+    font-family: monospace;
+    color: var(--accent-color);
+    animation: terminalBlink 1s infinite;
+}
+@keyframes terminalBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Decoraciones de píxeles/puntos */
+.pixel-decoration {
+    position: absolute;
+    width: 15px; height: 15px;
+    background-image: radial-gradient(var(--accent-color) 20%, transparent 20%);
+    background-size: 5px 5px;
+}
+.pixel-decoration.top-left { top: 15px; left: 15px; }
+.pixel-decoration.top-right { top: 15px; right: 15px; }
+.pixel-decoration.bottom-left { bottom: 15px; left: 15px; }
+.pixel-decoration.bottom-right { bottom: 15px; right: 15px; }
 
 .active-link {
     color: #fff !important;
     position: relative;
-    font-weight: 500;
+    font-weight: 600;
 }
 .active-link::after {
     content: '';
@@ -68,14 +210,14 @@ body {
     bottom: -5px;
     left: 0;
     width: 100%;
-    height: 3px;
-    background: var(--accent-color);
+    height: 4px;
+    background: var(--neon-magenta); /* Neón Magenta para el link activo */
     border-radius: 5px;
-    box-shadow: 0 0 10px var(--accent-color);
+    box-shadow: 0 0 15px var(--neon-magenta), 0 0 5px #fff;
 }
 
 /* =======================================================
-   MENÚ 1: Barra Inferior (Diseño Fluido y Responsivo)
+   MENÚ 1: Barra Inferior (Rediseño como Panel de Control)
    ======================================================= */
 .bottom-nav-container {
     margin-bottom: 30px;
@@ -84,22 +226,37 @@ body {
     justify-content: center;
 }
 
+/* Efecto de líneas de circuito en el panel */
+.controller-circuit-board {
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 15px 15px;
+    pointer-events: none;
+    z-index: 0;
+}
+
 .navigation {
     position: relative;
     width: var(--nav-width);
-    height: var(--item-width);
-    background: var(--nav-bg);
+    height: 90px; /* Un poco más de altura para la integración */
+    background: #0c0f1e; /* Fondo del panel */
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 15px;
+    border-radius: 20px;
+    border: 2px solid rgba(0, 255, 255, 0.15); /* Bordes del panel */
+    box-shadow: 0 0 30px rgba(0,0,0,0.5), inset 0 0 15px rgba(0,255,255,0.05);
 }
 
 .navigation ul {
     display: flex;
-    width: calc(var(--item-width) * 5);
+    width: calc(var(--item-width) * 5); /* Volvemos a la medida matemática exacta */
     padding-left: 0;
     margin-bottom: 0;
+    position: relative; /* Importante para anclar el indicador */
 }
 
 .navigation ul li {
@@ -107,7 +264,24 @@ body {
     list-style: none;
     width: var(--item-width);
     height: var(--item-width);
-    z-index: 1;
+    z-index: auto; /* IMPORTANTE: Permite hacer el 'sándwich' de capas */
+}
+
+/* Botón ranura (slot) */
+.controller-button-slot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.controller-button-slot::before {
+    content: '';
+    position: absolute;
+    width: 60px; height: 60px;
+    background: #050505;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 255, 255, 0.05);
+    z-index: 1; /* Capa inferior */
 }
 
 .navigation ul li a {
@@ -121,75 +295,100 @@ body {
     text-align: center;
     font-weight: 500;
     text-decoration: none;
+    z-index: 3; /* Capa superior: Siempre visibles */
 }
 
-.navigation ul li a .icon {
+/* Ícono ranura (aperture) */
+.aperture-icon {
     position: relative;
     display: block;
     line-height: var(--item-width);
-    font-size: calc(var(--item-width) * 0.35); /* Escala el ícono */
+    font-size: calc(var(--item-width) * 0.4);
     text-align: center;
     transition: 0.5s;
-    color: #666;
+    color: rgba(255, 255, 255, 0.5); /* Color apagado */
 }
 
-.navigation ul li.active a .icon {
-    transform: translateY(calc(var(--item-width) * -0.45));
-    color: #111;
+
+.navigation ul li.active a .aperture-icon {
+    transform: translateY(calc(var(--item-width) * -0.5));
+    color: #0c0f1e; /* Color oscuro (el mismo de tu panel) para máximo contraste */
+    text-shadow: none; /* Quitamos el resplandor blanco para que se vea limpio y perforado */
 }
 
 .navigation ul li a .text {
     position: absolute;
-    color: #111;
-    font-weight: 600;
-    font-size: 0.7em;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.75em;
     letter-spacing: 0.05em;
     transition: 0.5s;
     opacity: 0;
     transform: translateY(20px);
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
 }
 
 .navigation ul li.active a .text {
     opacity: 1;
-    transform: translateY(10px);
+    transform: translateY(12px);
 }
 
+/* Indicador de Plasma */
 .indicator {
     position: absolute;
-    top: -50%;
+    top: -45px;
+    left: calc((var(--item-width) - var(--indicator-size)) / 2); 
     width: var(--indicator-size);
     height: var(--indicator-size);
     background: var(--accent-color);
     border-radius: 50%;
-    border: 6px solid var(--bg-bottom-color);
+    border: 10px solid var(--bg-bottom-color); 
     transition: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     display: flex;
     justify-content: center;
     align-items: center;
+    z-index: 2; /* Capa intermedia: Tapa el fondo negro, pero no el ícono */
 }
 
 .indicator::before {
     content: '';
     position: absolute;
     top: 50%;
-    left: -22px;
-    width: 20px;
-    height: 20px;
+    left: -28px;
+    width: 25px;
+    height: 25px;
     background: transparent;
-    border-top-right-radius: 20px;
-    box-shadow: 1px -10px 0 0 var(--bg-bottom-color);
+    border-top-right-radius: 25px;
+    box-shadow: 1px -12px 0 0 var(--bg-bottom-color); 
 }
 
 .indicator::after {
     content: '';
     position: absolute;
-    top: 50%;
-    right: -22px;
-    width: 20px;
-    height: 20px;
+    top: -10px; left: -10px; right: -10px; bottom: -10px;
     background: transparent;
-    border-top-left-radius: 20px;
-    box-shadow: -1px -10px 0 0 var(--bg-bottom-color);
+    border-radius: 50%;
+    /* Un ligero resplandor magenta que enfatiza el corte del panel */
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.3); 
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Efecto de núcleo de plasma parpadeante en el indicador */
+.indicator-plasma {
+    background: radial-gradient(var(--plasma-core) 10%, var(--accent-color) 60%);
+    animation: plasmaFlicker 3s infinite;
+}
+@keyframes plasmaFlicker {
+    0%, 100% { 
+        opacity: 0.9; 
+        box-shadow: 0 0 15px rgba(45, 252, 82, 0.4), 0 0 10px var(--plasma-core); 
+    }
+    50% { 
+        opacity: 1; 
+        box-shadow: 0 0 35px rgba(45, 252, 82, 0.8), 0 0 20px var(--plasma-core); 
+    }
 }
 
 /* Desplazamiento matemático usando variables */
@@ -200,7 +399,7 @@ body {
 .navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(calc(var(--item-width) * 4)); }
 
 /* =======================================================
-   MENÚ 2: Menú Circular Flotante
+   MENÚ 2: Menú Circular Flotante (Rediseño Sci-Fi)
    ======================================================= */
 .floating-menu-wrapper {
     position: fixed;
@@ -208,8 +407,8 @@ body {
     top: 50%;
     transform: translateY(-50%);
     z-index: 1000;
-    width: 250px; 
-    height: 250px;
+    width: 280px; /* Un poco más grande */
+    height: 280px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -217,8 +416,8 @@ body {
 
 .circular-menu {
     position: relative;
-    width: 70px;
-    height: 70px;
+    width: 75px;
+    height: 75px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -226,26 +425,31 @@ body {
 
 .floating-btn {
     position: relative;
-    width: 65px;
-    height: 65px;
+    width: 70px;
+    height: 70px;
     color: #333;
     border-radius: 50%;
     border: none;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     cursor: pointer;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
     z-index: 100;
-    transition: transform 0.5s ease, box-shadow 0.3s ease;
+    transition: transform 0.5s ease, box-shadow 0.3s ease, background-color 0.3s ease;
     display: flex;
     justify-content: center;
     align-items: center;
+}
+.sci-fi-btn-core {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #ddd;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2), inset 0 0 10px rgba(0,0,0,0.1);
 }
 
 /* Compatibilidad Hover (PC) y Active (Mobile) */
 .floating-menu-wrapper:hover .floating-btn,
 .floating-menu-wrapper.active .floating-btn {
     transform: rotate(360deg);
-    box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5), 0 0 10px #fff;
     background: #fff !important;
 }
 
@@ -257,54 +461,64 @@ body {
 
 .menu-item {
     position: absolute;
-    top: 10px;
-    left: 10px;
-    width: 45px;
-    height: 45px;
+    top: 15px; /* Un poco más centrado */
+    left: 15px;
+    width: 50px; /* Un poco más grande */
+    height: 50px;
     background: #fff;
     color: #333;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     text-decoration: none;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
     opacity: 0;
     transform: scale(0);
     transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+/* Efecto Sci-Fi Pod: Bordes de Neón para cada pod */
+.sci-fi-pod {
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
 .menu-item::after {
     content: attr(data-title);
     position: absolute;
-    bottom: -25px;
-    background: rgba(255, 255, 255, 0.95);
-    color: #111;
+    bottom: -28px;
+    background: rgba(12, 15, 30, 0.95); /* Más oscuro */
+    color: #fff;
     font-size: 0.7rem;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 6px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    padding: 4px 10px;
+    border-radius: 8px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s;
     white-space: nowrap;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
 }
 
+/* Animación de despliegue mecánico */
 .floating-menu-wrapper:hover .menu-item,
 .floating-menu-wrapper.active .menu-item {
     opacity: 1;
-    transform: rotate(calc(360deg / 8 * var(--i))) translateY(-100px) rotate(calc(-360deg / 8 * var(--i)));
-    transition-delay: calc(0.04s * var(--i));
+    transform: rotate(calc(360deg / 8 * var(--i))) translateY(-110px) rotate(calc(-360deg / 8 * var(--i)));
+    transition-delay: calc(0.05s * var(--i));
 }
 
+/* Estado Activo en los pods */
 .floating-menu-wrapper:hover .menu-item:hover,
 .floating-menu-wrapper.active .menu-item:active {
     background-color: var(--c);
     color: #fff;
-    box-shadow: 0 0 20px var(--c);
-    transform: rotate(calc(360deg / 8 * var(--i))) translateY(-100px) rotate(calc(-360deg / 8 * var(--i))) scale(1.15);
+    box-shadow: 0 0 25px var(--c), 0 0 10px var(--pod-c); /* Resplandores combinados */
+    transform: rotate(calc(360deg / 8 * var(--i))) translateY(-110px) rotate(calc(-360deg / 8 * var(--i))) scale(1.2);
+    border-color: #fff;
 }
 
 .floating-menu-wrapper:hover .menu-item:hover::after,
@@ -319,34 +533,58 @@ body {
     /* Reposicionar el menú flotante en móviles para que no estorbe */
     .floating-menu-wrapper {
         top: auto;
-        bottom: 120px;
+        bottom: 125px;
         right: 15px;
         transform: none;
-        width: 180px;
-        height: 180px;
+        width: 190px;
+        height: 190px;
     }
     
     /* Ajustar el radio de despliegue en móviles */
     .floating-menu-wrapper:hover .menu-item,
     .floating-menu-wrapper.active .menu-item {
-        transform: rotate(calc(360deg / 8 * var(--i))) translateY(-80px) rotate(calc(-360deg / 8 * var(--i)));
+        transform: rotate(calc(360deg / 8 * var(--i))) translateY(-85px) rotate(calc(-360deg / 8 * var(--i)));
     }
     .floating-menu-wrapper:hover .menu-item:hover,
     .floating-menu-wrapper.active .menu-item:active {
-        transform: rotate(calc(360deg / 8 * var(--i))) translateY(-80px) rotate(calc(-360deg / 8 * var(--i))) scale(1.15);
+        transform: rotate(calc(360deg / 8 * var(--i))) translateY(-85px) rotate(calc(-360deg / 8 * var(--i))) scale(1.2);
     }
 }
 
 @media (max-width: 480px) {
     /* Ajustes matemáticos de la barra inferior para celulares pequeños */
     :root {
-        --nav-width: 320px;
-        --item-width: 60px;
-        --indicator-size: 60px;
+        --nav-width: 340px;
+        --item-width: 65px;
+        --indicator-size: 65px;
     }
+    .navigation { height: 75px; }
+    .indicator { top: -45%; }
+    .controller-button-slot::before { width: 50px; height: 50px; }
 
     /* Ocultar texto en menú inferior en móviles muy estrechos si es necesario */
     .navigation ul li a .text {
-        font-size: 0.6em;
+        font-size: 0.65em;
     }
+}
+
+/* =======================================================
+   Decoraciones Retro para Footer y Textos
+   ======================================================= */
+.footer-decor span i {
+    font-size: 0.9em;
+}
+
+.footer-retro small {
+    text-transform: uppercase;
+    font-family: monospace;
+    letter-spacing: 0.1em;
+}
+
+/* Fila de píxeles decorativa */
+.pixel-decoration-row {
+    margin-top: 10px;
+    height: 4px;
+    width: 80px;
+    background-image: repeating-linear-gradient(90deg, var(--accent-color) 0px, var(--accent-color) 4px, transparent 4px, transparent 8px);
 }
